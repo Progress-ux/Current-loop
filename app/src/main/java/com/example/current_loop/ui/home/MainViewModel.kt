@@ -9,11 +9,11 @@ import kotlinx.coroutines.flow.update
 class MainViewModel() : ViewModel() {
 
     data class CalculatorUiState(
-        val tMin: String = "",
-        val jMin: String = "",
-        val tMax: String = "",
-        val jMax: String = "",
-        val jMeasured: String = "",
+        val tempMin: String = "",
+        val currentMin: String = "",
+        val tempMax: String = "",
+        val currentMax: String = "",
+        val measuredCurrent: String = "",
         val result: String? = null,
         val error: String? = null,
     )
@@ -23,11 +23,11 @@ class MainViewModel() : ViewModel() {
 
     fun onEvent(event: CalculatorEvent) {
         when (event) {
-            is CalculatorEvent.UpdateTMin -> _uiState.update { it.copy(tMin = event.value) }
-            is CalculatorEvent.UpdateJMin -> _uiState.update { it.copy(jMin = event.value) }
-            is CalculatorEvent.UpdateTMax -> _uiState.update { it.copy(tMax = event.value) }
-            is CalculatorEvent.UpdateJMax -> _uiState.update { it.copy(jMax = event.value) }
-            is CalculatorEvent.UpdateJMeasured -> _uiState.update { it.copy(jMeasured = event.value) }
+            is CalculatorEvent.UpdateTempMin -> _uiState.update { it.copy(tempMin = event.value) }
+            is CalculatorEvent.UpdateCurrentMin -> _uiState.update { it.copy(currentMin = event.value) }
+            is CalculatorEvent.UpdateTempMax -> _uiState.update { it.copy(tempMax = event.value) }
+            is CalculatorEvent.UpdateCurrentMax -> _uiState.update { it.copy(currentMax = event.value) }
+            is CalculatorEvent.UpdateMeasuredCurrent -> _uiState.update { it.copy(measuredCurrent = event.value) }
             is CalculatorEvent.Calculate -> calculate()
         }
     }
@@ -35,11 +35,11 @@ class MainViewModel() : ViewModel() {
     fun calculate() {
         val state = _uiState.value
 
-        val tH = state.tMin.toDoubleOrNull()
-        val jH = state.jMin.toDoubleOrNull()
-        val tV = state.tMax.toDoubleOrNull()
-        val jV = state.jMax.toDoubleOrNull()
-        val j = state.jMeasured.toDoubleOrNull()
+        val tH = state.tempMin.toDoubleOrNull()
+        val jH = state.currentMin.toDoubleOrNull()
+        val tV = state.tempMax.toDoubleOrNull()
+        val jV = state.currentMax.toDoubleOrNull()
+        val j = state.measuredCurrent.toDoubleOrNull()
 
         if (tH != null && jH != null && tV != null && jV != null && j != null) {
             if (jV == jH) {
@@ -57,10 +57,10 @@ class MainViewModel() : ViewModel() {
 }
 
 sealed class CalculatorEvent {
-    data class UpdateTMin(val value: String) : CalculatorEvent()
-    data class UpdateJMin(val value: String) : CalculatorEvent()
-    data class UpdateTMax(val value: String) : CalculatorEvent()
-    data class UpdateJMax(val value: String) : CalculatorEvent()
-    data class UpdateJMeasured(val value: String) : CalculatorEvent()
+    data class UpdateTempMin(val value: String) : CalculatorEvent()
+    data class UpdateCurrentMin(val value: String) : CalculatorEvent()
+    data class UpdateTempMax(val value: String) : CalculatorEvent()
+    data class UpdateCurrentMax(val value: String) : CalculatorEvent()
+    data class UpdateMeasuredCurrent(val value: String) : CalculatorEvent()
     object Calculate : CalculatorEvent()
 }

@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -62,7 +63,7 @@ fun AppNavigation() {
         startDestination = Screen.Home.route
     ) {
         composable(Screen.Home.route) {
-            val viewModel = MainViewModel()
+            val viewModel: MainViewModel = viewModel()
             MainScreen(viewModel)
         }
     }
@@ -88,17 +89,17 @@ fun MainScreen(viewModel: MainViewModel) {
 
         BoundaryCard(
             title = "Нижний предел",
-            tempValue = state.tMin,
-            currentValue = state.jMin,
-            onTempChange = { viewModel.onEvent(CalculatorEvent.UpdateTMin(it)) },
-            onCurrentChange = { viewModel.onEvent(CalculatorEvent.UpdateJMin(it)) }
+            tempValue = state.tempMin,
+            currentValue = state.currentMin,
+            onTempChange = { viewModel.onEvent(CalculatorEvent.UpdateTempMin(it)) },
+            onCurrentChange = { viewModel.onEvent(CalculatorEvent.UpdateCurrentMin(it)) }
         )
         BoundaryCard(
             title = "Верхний предел",
-            tempValue = state.tMax,
-            currentValue = state.jMax,
-            onTempChange = { viewModel.onEvent(CalculatorEvent.UpdateTMax(it)) },
-            onCurrentChange = { viewModel.onEvent(CalculatorEvent.UpdateJMax(it)) }
+            tempValue = state.tempMax,
+            currentValue = state.currentMax,
+            onTempChange = { viewModel.onEvent(CalculatorEvent.UpdateTempMax(it)) },
+            onCurrentChange = { viewModel.onEvent(CalculatorEvent.UpdateCurrentMax(it)) }
         )
 
         ElevatedCard(modifier = Modifier.fillMaxWidth()) {
@@ -106,8 +107,8 @@ fun MainScreen(viewModel: MainViewModel) {
                 Text("Измерение", style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
-                    value = state.jMeasured,
-                    onValueChange = { viewModel.onEvent(CalculatorEvent.UpdateJMeasured(it)) },
+                    value = state.measuredCurrent,
+                    onValueChange = { viewModel.onEvent(CalculatorEvent.UpdateMeasuredCurrent(it)) },
                     label = { Text("Измеренный ток (mA)") },
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)

@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.util.Locale
 
 class MainViewModel() : ViewModel() {
 
@@ -47,7 +48,7 @@ class MainViewModel() : ViewModel() {
             }
             else {
                 val res = tH + (tV -tH) * ((j - jH) / (jV - jH))
-                _uiState.update { it.copy(result = String.format("%.2f °C", res), error = null) }
+                _uiState.update { it.copy(result = String.format(Locale.getDefault(), "%.2f °C", res), error = null) }
             }
         }
         else {
